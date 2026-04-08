@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registro de Ventas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .contenedor {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .header-titulo {
+            flex: 1;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .evento-info {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .evento-info.activo {
+            color: #4CAF50;
+        }
+        
+        .evento-info.inactivo {
+            color: #f44336;
+        }
+        
+        .header-botones {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-nuevo-evento {
+            background: #2196F3;
+        }
+        
+        .btn-nuevo-evento:hover {
+            background: #0b7dda;
+        }
+        
+        .btn-cerrar-evento {
+            background: #f44336;
+        }
+        
+        .btn-cerrar-evento:hover {
+            background: #da190b;
+        }
+        
+        .formulario {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        select, input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        
+        button:hover {
+            background: #45a049;
+        }
+        
+        button.rojo {
+            background: #f44336;
+        }
+        
+        button.rojo:hover {
+            background: #da190b;
+        }
+        
+        .carrito-section {
+            background: #fffacd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 2px solid #ffd700;
+        }
+        
+        .carrito-section h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .carrito-items {
+            margin-bottom: 15px;
+        }
+        
+        .carrito-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+        
+        .carrito-item-info {
+            flex: 1;
+        }
+        
+        .carrito-item-producto {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .carrito-item-cantidad {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .carrito-item-total {
+            font-weight: bold;
+            color: #4CAF50;
+            margin-right: 10px;
+        }
+        
+        .carrito-item button {
+            padding: 5px 10px;
+            font-size: 12px;
+            margin: 0;
+        }
+        
+        .carrito-total {
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+        }
+        
+        .carrito-vacio {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+        }
+        
+        .total-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .total-numero {
+            font-size: 48px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 10px 0;
+        }
+        
+        .tabla-ventas {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #333;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .sin-evento {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .sin-evento p {
+            color: #f44336;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <!-- Header con título y botones -->
+        <div class="header">
+            <div class="header-titulo">
+                <h1>💰 Registro de Ventas</h1>
+                {% if evento_activo %}
+                <p class="evento-info activo">✓ Evento activo: {{ evento_activo.nombre }}</p>
+                {% else %}
+                <p class="evento-info inactivo">⚠️ Sin evento activo</p>
+                {% endif %}
+            </div>
+            <div class="header-botones">
+                <a href="{% url 'crear_evento' %}" class="btn btn-nuevo-evento">+ Nuevo evento</a>
+                {% if evento_activo %}
+                <form method="POST" action="{% url 'cerrar_evento' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-cerrar-evento">Cerrar evento</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Alerta si no hay evento activo -->
+        {% if not evento_activo %}
+        <div class="sin-evento">
+            <p>⚠️ No hay evento activo</p>
+            <p>Crea un nuevo evento para comenzar a registrar ventas.</p>
+        </div>
+        {% endif %}
+        
+        <!-- Formulario para agregar productos -->
+        {% if evento_activo %}
+        <div class="formulario">
+            <h3>Agregar productos</h3>
+            <div class="form-group">
+                <label>Producto:</label>
+                <select id="producto-select" required>
+                    <option value="">-- Selecciona --</option>
+                    {% for producto in productos %}
+                    <option value="{{ producto.id }}" data-precio="{{ producto.precio }}">
+                        {{ producto.nombre }} (${{ producto.precio|floatformat:0 }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Cantidad:</label>
+                <input type="number" id="cantidad-input" value="1" min="1">
+            </div>
+            
+            <button onclick="agregarAlCarrito()">+ Agregar al carrito</button>
+        </div>
+        
+        <!-- Carrito -->
+        <div class="carrito-section">
+            <h2>🛒 Carrito de compra</h2>
+            
+            <div class="carrito-items" id="carrito-items">
+                <div class="carrito-vacio">Carrito vacío</div>
+            </div>
+            
+            <div class="carrito-total">
+                Total: $<span id="carrito-total">0</span>
+            </div>
+            
+            <div class="form-group">
+                <label>Tipo de pago:</label>
+                <select id="tipo-pago" required>
+                    <option value="" selected>-- Selecciona --</option>
+                    <option value="efectivo">Efectivo</option>
+                    <option value="tarjeta">Tarjeta</option>
+                </select>
+            </div>
+            
+            <button onclick="confirmarCompra()">✓ Confirmar compra</button>
+            <button class="rojo" onclick="limpiarCarrito()">🗑 Limpiar carrito</button>
+        </div>
+        
+        <!-- Total del evento -->
+        <div class="total-section">
+            <h2>Total ganado en este evento</h2>
+            <div class="total-numero">${{ total|floatformat:0 }}</div>
+        </div>
+        
+        <!-- Historial de órdenes del evento -->
+        <div class="tabla-ventas">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Productos</th>
+                        <th>Total</th>
+                        <th>Pago</th>
+                        <th>Hora</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for orden in ordenes %}
+                    <tr>
+                        <td>
+                            {% for venta in orden.venta_set.all %}
+                                {{ venta.cantidad }}x {{ venta.producto.nombre }}{% if not forloop.last %}<br>{% endif %}
+                            {% endfor %}
+                        </td>
+                        <td><strong>${{ orden.total|floatformat:0 }}</strong></td>
+                        <td>{{ orden.get_tipo_pago_display }}</td>
+                        <td>{{ orden.fecha_hora|time:"H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #999;">
+                            Sin órdenes aún en este evento
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <!-- Si no hay evento activo, mostramos los eventos anteriores -->
+        <div class="tabla-ventas">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Evento</th>
+                        <th>Fecha</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="3" style="text-align: center; color: #999;">
+                            Crea un nuevo evento para comenzar
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+    
+    <script>
+        let carrito = [];
+        
+        function agregarAlCarrito() {
+            const productoSelect = document.getElementById('producto-select');
+            const cantidadInput = document.getElementById('cantidad-input');
+            
+            const productoId = productoSelect.value;
+            const productoNombre = productoSelect.options[productoSelect.selectedIndex].text.split('(')[0].trim();
+            const productoOpcion = productoSelect.options[productoSelect.selectedIndex];
+            const precio = parseFloat(productoOpcion.dataset.precio);
+            const cantidad = parseInt(cantidadInput.value);
+            
+            if (!productoId) {
+                alert('Selecciona un producto');
+                return;
+            }
+            
+            // Buscar si el producto ya está en el carrito
+            const itemExistente = carrito.find(item => item.producto_id == productoId);
+            
+            if (itemExistente) {
+                itemExistente.cantidad += cantidad;
+            } else {
+                carrito.push({
+                    producto_id: productoId,
+                    producto_nombre: productoNombre,
+                    precio: precio,
+                    cantidad: cantidad
+                });
+            }
+            
+            productoSelect.value = '';
+            cantidadInput.value = 1;
+            actualizarCarrito();
+        }
+        
+        function quitarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarCarrito();
+        }
+        
+        function limpiarCarrito() {
+            carrito = [];
+            actualizarCarrito();
+        }
+        
+        function actualizarCarrito() {
+            const carritoItems = document.getElementById('carrito-items');
+            const carritoTotal = document.getElementById('carrito-total');
+            
+            if (carrito.length === 0) {
+                carritoItems.innerHTML = '<div class="carrito-vacio">Carrito vacío</div>';
+                carritoTotal.textContent = '0';
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            
+            carrito.forEach((item, index) => {
+                const itemTotal = item.precio * item.cantidad;
+                total += itemTotal;
+                
+                html += `
+                    <div class="carrito-item">
+                        <div class="carrito-item-info">
+                            <div class="carrito-item-producto">${item.producto_nombre}</div>
+                            <div class="carrito-item-cantidad">${item.cantidad} x $${item.precio.toFixed(0)}</div>
+                        </div>
+                        <div class="carrito-item-total">$${itemTotal.toFixed(0)}</div>
+                        <button class="rojo" onclick="quitarDelCarrito(${index})">Quitar</button>
+                    </div>
+                `;
+            });
+            
+            carritoItems.innerHTML = html;
+            carritoTotal.textContent = total.toFixed(0);
+        }
+        
+        function confirmarCompra() {
+            const tipoPago = document.getElementById('tipo-pago').value;
+            
+            if (carrito.length === 0) {
+                alert('El carrito está vacío');
+                return;
+            }
+            
+            if (!tipoPago) {
+                alert('Selecciona el tipo de pago');
+                return;
+            }
+            
+            // Enviar al servidor
+            fetch('/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({
+                    items: carrito,
+                    tipo_pago: tipoPago
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'ok') {
+                    alert('Compra registrada exitosamente');
+                    limpiarCarrito();
+                    document.getElementById('tipo-pago').value = '';
+                    location.reload();
+                } else {
+                    alert('Error: ' + (data.message || 'No se pudo registrar la compra'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error al enviar la compra');
+            });
+        }
+        
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>
